@@ -11500,3 +11500,643 @@ html.dark .ai-input-pill-wrap {
     min-width: 74px !important;
   }
 }
+
+
+/* ==========================================================================
+   OFFICER COMMAND CENTER & OFFICER MENU BAR FEATURE SUITE (LAPTOP & MOBILE)
+   ========================================================================== */
+
+/* 1. Officer Header Quick Action Pills */
+.officer-sos-header-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  border-radius: 18px !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  border: 1px solid rgba(239, 68, 68, 0.42) !important;
+  color: #dc2626 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.18) !important;
+  transition: transform 0.18s ease !important;
+}
+html.dark .officer-sos-header-pill {
+  background: rgba(239, 68, 68, 0.22) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+}
+.officer-sos-header-pill:hover {
+  transform: translateY(-1px) !important;
+}
+@media (max-width: 640px) {
+  .officer-req-pill-desktop {
+    display: none !important;
+  }
+  .officer-sos-header-pill {
+    height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* 2. Officer Menu Drawer Feature Card Icon Badges & Accents */
+.feat-badge-roster {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+}
+.feat-badge-requests {
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%) !important;
+}
+.feat-badge-quiet {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important;
+}
+.feat-badge-log {
+  background: linear-gradient(135deg, #0d9488 0%, #059669 100%) !important;
+}
+.feat-badge-pdf {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%) !important;
+}
+.drawer-feat-card.feat-officer-roster:hover {
+  border-color: rgba(37, 99, 235, 0.45) !important;
+}
+.drawer-feat-card.feat-officer-requests:hover {
+  border-color: rgba(124, 58, 237, 0.45) !important;
+}
+.drawer-feat-card.feat-officer-quiet:hover {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+.drawer-feat-card.feat-officer-log:hover {
+  border-color: rgba(13, 148, 136, 0.45) !important;
+}
+.drawer-feat-card.feat-officer-pdf:hover {
+  border-color: rgba(51, 65, 85, 0.45) !important;
+}
+
+/* 3. Officer Hero Banner Live Chips */
+.officer-hero-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+.officer-hero-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 6px 13px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+  color: #1e293b !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+html.dark .officer-hero-chip {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+
+/* 4. Officer SOS & Request Priority Alert Banners */
+.officer-alert-card {
+  padding: 18px 22px !important;
+  border-radius: 16px !important;
+  margin-bottom: 20px !important;
+  border-left-width: 5px !important;
+}
+.sos-alert-banner {
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+  border-left: 5px solid #ef4444 !important;
+  background: rgba(239, 68, 68, 0.07) !important;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.12) !important;
+}
+html.dark .sos-alert-banner {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+.pending-req-banner {
+  border-left: 5px solid var(--primary, #2563eb) !important;
+  background: rgba(37, 99, 235, 0.05) !important;
+}
+html.dark .pending-req-banner {
+  background: rgba(37, 99, 235, 0.12) !important;
+}
+.officer-alert-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  flex-wrap: wrap !important;
+}
+.officer-alert-lead {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex: 1 1 320px !important;
+  min-width: 0 !important;
+}
+.officer-alert-icon-wrap {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+.sos-icon-wrap {
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #dc2626 !important;
+}
+.req-icon-wrap {
+  background: rgba(37, 99, 235, 0.12) !important;
+  color: var(--primary, #2563eb) !important;
+}
+.officer-alert-title {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.officer-alert-title.sos-title {
+  color: #dc2626 !important;
+}
+html.dark .officer-alert-title.sos-title {
+  color: #fca5a5 !important;
+}
+.officer-alert-desc {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--steel-deep) !important;
+  line-height: 1.45 !important;
+}
+.officer-banner-btn {
+  width: auto !important;
+  padding: 10px 20px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  border-radius: 11px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.sos-respond-btn {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.32) !important;
+}
+
+/* 5. Officer 4-Card Executive KPI Strip */
+.officer-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin-bottom: 24px !important;
+}
+.officer-kpi-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: 18px 20px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  border: 1px solid var(--line) !important;
+  border-top: 3px solid transparent !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+.officer-kpi-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09) !important;
+}
+html.dark .officer-kpi-card:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45) !important;
+}
+.officer-kpi-card.kpi-total { border-top-color: #2563eb !important; }
+.officer-kpi-card.kpi-high { border-top-color: #ef4444 !important; }
+.officer-kpi-card.kpi-requests { border-top-color: #7c3aed !important; }
+.officer-kpi-card.kpi-quiet { border-top-color: #f59e0b !important; }
+.officer-kpi-card.kpi-alert-active {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, var(--card, #ffffff) 60%) !important;
+}
+html.dark .officer-kpi-card.kpi-alert-active {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.12) 0%, #131d31 65%) !important;
+}
+.kpi-card-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.kpi-label {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--steel) !important;
+}
+.kpi-icon-badge {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+.kpi-icon-blue { background: rgba(37, 99, 235, 0.12) !important; color: #2563eb !important; }
+.kpi-icon-red { background: rgba(239, 68, 68, 0.12) !important; color: #dc2626 !important; }
+.kpi-icon-violet { background: rgba(124, 58, 237, 0.12) !important; color: #7c3aed !important; }
+.kpi-icon-amber { background: rgba(245, 158, 11, 0.14) !important; color: #d97706 !important; }
+html.dark .kpi-icon-blue { color: #60a5fa !important; }
+html.dark .kpi-icon-red { color: #f87171 !important; }
+html.dark .kpi-icon-violet { color: #a78bfa !important; }
+html.dark .kpi-icon-amber { color: #fbbf24 !important; }
+
+.kpi-value {
+  font-size: 36px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+  margin: 10px 0 6px !important;
+}
+.kpi-value.text-red {
+  color: #dc2626 !important;
+}
+html.dark .kpi-value.text-red {
+  color: #f87171 !important;
+}
+.kpi-foot {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--steel) !important;
+}
+
+/* 6. Officer 2-Column Main Command Grid */
+.officer-main-grid {
+  display: grid !important;
+  grid-template-columns: 1.05fr 0.95fr !important;
+  gap: 22px !important;
+  align-items: start !important;
+}
+.officer-col-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+  min-width: 0 !important;
+}
+.officer-panel-card {
+  margin: 0 !important;
+  padding: 24px !important;
+  border-radius: 18px !important;
+  box-sizing: border-box !important;
+}
+.officer-panel-head {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-bottom: 16px !important;
+}
+.officer-panel-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+}
+.officer-panel-sub {
+  margin: 3px 0 0 !important;
+  font-size: 12.5px !important;
+  color: var(--steel) !important;
+}
+.officer-text-link {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--primary) !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+.officer-text-link:hover {
+  text-decoration: underline !important;
+}
+.officer-chart-wrap {
+  position: relative !important;
+  height: 230px !important;
+  width: 100% !important;
+}
+
+/* Priority Clinical Watchlist */
+.officer-watch-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+.officer-watch-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  background: var(--bg-alt, rgba(15, 23, 42, 0.025)) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 4px solid #ef4444 !important;
+}
+html.dark .officer-watch-item {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+.officer-watch-user {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.officer-watch-avatar {
+  width: 38px !important;
+  height: 38px !important;
+  font-size: 14px !important;
+  flex-shrink: 0 !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #dc2626 !important;
+}
+html.dark .officer-watch-avatar {
+  color: #fca5a5 !important;
+}
+.officer-watch-meta {
+  min-width: 0 !important;
+}
+.officer-watch-name {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.officer-watch-sub {
+  font-size: 11.5px !important;
+  color: var(--steel) !important;
+  margin-top: 2px !important;
+}
+.officer-watch-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+.officer-mini-btn {
+  padding: 6px 11px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  width: auto !important;
+  white-space: nowrap !important;
+}
+.officer-mini-btn-primary {
+  padding: 7px 12px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  width: auto !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+.officer-clear-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 16px !important;
+  border-radius: 14px !important;
+  background: rgba(16, 185, 129, 0.08) !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+}
+.officer-clear-icon {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #059669 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+html.dark .officer-clear-icon {
+  color: #34d399 !important;
+}
+.officer-clear-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+.officer-clear-sub {
+  font-size: 12.5px !important;
+  color: var(--steel) !important;
+  margin-top: 2px !important;
+}
+
+/* Quick Command Action Tiles */
+.officer-command-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+.officer-cmd-tile {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 14px !important;
+  border-radius: 14px !important;
+  background: var(--paper, #f8fafc) !important;
+  border: 1px solid var(--line) !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+  box-sizing: border-box !important;
+}
+html.dark .officer-cmd-tile {
+  background: rgba(15, 23, 42, 0.55) !important;
+}
+.officer-cmd-tile:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(37, 99, 235, 0.4) !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06) !important;
+}
+.cmd-tile-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 4px !important;
+}
+.cmd-tile-icon.icon-blue { background: rgba(37, 99, 235, 0.12) !important; color: #2563eb !important; }
+.cmd-tile-icon.icon-violet { background: rgba(124, 58, 237, 0.12) !important; color: #7c3aed !important; }
+.cmd-tile-icon.icon-cyan { background: rgba(6, 182, 212, 0.12) !important; color: #0891b2 !important; }
+.cmd-tile-icon.icon-amber { background: rgba(245, 158, 11, 0.14) !important; color: #d97706 !important; }
+.cmd-tile-icon.icon-teal { background: rgba(13, 148, 136, 0.12) !important; color: #0d9488 !important; }
+.cmd-tile-icon.icon-slate { background: rgba(100, 116, 139, 0.14) !important; color: #475569 !important; }
+html.dark .cmd-tile-icon.icon-blue { color: #60a5fa !important; }
+html.dark .cmd-tile-icon.icon-violet { color: #a78bfa !important; }
+html.dark .cmd-tile-icon.icon-cyan { color: #22d3ee !important; }
+html.dark .cmd-tile-icon.icon-amber { color: #fbbf24 !important; }
+html.dark .cmd-tile-icon.icon-teal { color: #2dd4bf !important; }
+html.dark .cmd-tile-icon.icon-slate { color: #cbd5e1 !important; }
+
+.cmd-tile-title {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+.cmd-tile-desc {
+  font-size: 11.5px !important;
+  color: var(--steel) !important;
+}
+
+/* 7. Officer Secondary Subpage Navigation & Mobile Fixes */
+.officer-subpage-topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-bottom: 18px !important;
+}
+.officer-sub-export-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  border-radius: 20px !important;
+  width: auto !important;
+  text-decoration: none !important;
+}
+.forecast-bars-scroll {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* Tablet & Mobile Responsive Overrides for Officer Suite */
+@media (max-width: 960px) {
+  .officer-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .officer-main-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .officer-hero-chips {
+    gap: 8px !important;
+    margin-top: 12px !important;
+  }
+  .officer-hero-chip {
+    font-size: 11px !important;
+    padding: 5px 10px !important;
+  }
+  .officer-alert-card {
+    padding: 16px 14px !important;
+  }
+  .officer-banner-btn {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  .officer-kpi-card {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+  .kpi-value {
+    font-size: 28px !important;
+    margin: 8px 0 4px !important;
+  }
+  .kpi-label {
+    font-size: 10.5px !important;
+  }
+  .kpi-icon-badge {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .officer-panel-card {
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+  }
+  .officer-watch-item {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .officer-watch-actions {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .officer-mini-btn,
+  .officer-mini-btn-primary {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  .officer-command-grid {
+    gap: 8px !important;
+  }
+  .officer-cmd-tile {
+    padding: 12px !important;
+  }
+  .officer-req-card {
+    padding: 18px 16px !important;
+  }
+  .officer-req-brief-btn,
+  .officer-req-advance-btn,
+  .p-detail-brief-btn,
+  .p-detail-schedule-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+  .quiet-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .quiet-actions {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .quiet-actions .btn-outline,
+  .quiet-actions .btn {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    padding: 9px 10px !important;
+  }
+}

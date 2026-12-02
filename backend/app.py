@@ -781,7 +781,45 @@ def inject_nav_counts():
                    JOIN Users ON StressRequests.user_id = Users.id
                    WHERE StressRequests.stage != 'Closed'"""
             ).fetchone()[0]
+            sos_n = conn.execute(
+                """SELECT COUNT(*) FROM StressRequests
+                   JOIN Users ON StressRequests.user_id = Users.id
+                   WHERE StressRequests.is_sos = 1 AND StressRequests.stage NOT IN ('Resolved', 'Closed')"""
+            ).fetchone()[0]
+            p_rows = conn.execute("""
+                SELECT Users.id, MAX(d.date) AS last_date,
+                       (SELECT stress_level FROM DailyData d2 WHERE d2.user_id = Users.id ORDER BY d2.id DESC LIMIT 1) AS latest_stress
+                FROM Users
+                LEFT JOIN DailyData d ON d.user_id = Users.id
+                WHERE Users.role = 'personnel'
+                GROUP BY Users.id
+            """).fetchall()
+            freq_rows = conn.execute(
+                "SELECT user_id, COUNT(*) AS cnt FROM DailyData WHERE date >= ? GROUP BY user_id",
+                ((today_local() - timedelta(days=13)).isoformat(),)
+            ).fetchall()
+            freq_map = {r["user_id"]: r["cnt"] for r in freq_rows}
+
+            quiet_cnt = 0
+            high_cnt = 0
+            for pr in p_rows:
+                if pr["latest_stress"] == "High":
+                    high_cnt += 1
+                last_d = pr["last_date"]
+                if last_d is None:
+                    quiet_cnt += 1
+                else:
+                    days = (today_local() - date.fromisoformat(last_d)).days
+                    score = round((max(0, 100 - days * 20) + min(100, round(freq_map.get(pr["id"], 0) / 14 * 100))) / 2)
+                    if score < 40 or days >= 2 or days >= QUIET_AFTER_DAYS:
+                        quiet_cnt += 1
+
             data["pending_count"] = n
+            data["nav_requests_count"] = n
+            data["nav_sos_count"] = sos_n
+            data["nav_officer_total"] = len(p_rows)
+            data["nav_officer_high"] = high_cnt
+            data["nav_quiet_count"] = quiet_cnt
         finally:
             conn.close()
     elif role == "personnel" and session.get("user_id"):
@@ -1892,6 +1930,23 @@ def officer_dashboard():
     low_count = sum(1 for p in personnel if p["stress_level"] == "Low")
     pending_count = sum(1 for p in personnel if p["stress_level"] not in ("High", "Medium", "Low"))
 
+    today_iso = today_local().isoformat()
+    today_formatted = today_local().strftime('%d-%m-%Y')
+    hour = now_local().hour
+    greeting = "Good morning" if 5 <= hour < 12 else "Good afternoon" if 12 <= hour < 17 else "Good evening"
+    checked_in_today_count = sum(1 for p in personnel if p.get("date") == today_iso)
+    high_risk_personnel = [p for p in personnel if p["stress_level"] == "High"][:5]
+
+    sleep_vals = [float(p["sleep_hours"]) for p in personnel if p.get("sleep_hours") is not None]
+    duty_vals = [float(p["duty_hours"]) for p in personnel if p.get("duty_hours") is not None]
+    avg_sleep = round(sum(sleep_vals) / len(sleep_vals), 1) if sleep_vals else 0.0
+    avg_duty = round(sum(duty_vals) / len(duty_vals), 1) if duty_vals else 0.0
+
+    quiet_list = [
+        p for p in personnel
+        if p["engagement_label"] == "Quiet" or p["days_since_checkin"] is None or (p["days_since_checkin"] or 0) >= 2
+    ]
+
     return render_template(
         "officer_dashboard.html",
         user_name=session["user_name"],
@@ -1903,10 +1958,16 @@ def officer_dashboard():
         medium_count=medium_count,
         low_count=low_count,
         pending_count=pending_count,
-        today=today_local().isoformat(),
-        quiet_list=[p for p in personnel if p["engagement_label"] == "Quiet"],
+        today=today_iso,
+        today_formatted=today_formatted,
+        greeting=greeting,
+        checked_in_today_count=checked_in_today_count,
+        high_risk_personnel=high_risk_personnel,
+        avg_sleep=avg_sleep,
+        avg_duty=avg_duty,
+        quiet_list=quiet_list,
         pending_requests_count=pending_requests_count,
-        pending_requests=active_requests[:3],
+        pending_requests=[dict(r) for r in active_requests[:4]],
         sos_alerts=sos_alerts,
     )
 
@@ -2027,6 +2088,7 @@ def officer_going_quiet():
 @app.route("/officer/activity_log")
 @role_required("officer")
 def officer_activity_log():
+    sync_db_from_blob(force=True)
     conn = get_db()
     entries = conn.execute("""
         SELECT ActivityLog.*, Users.name AS target_name
@@ -2044,6 +2106,7 @@ def officer_activity_log():
 @app.route("/officer/personnel/<int:user_id>")
 @role_required("officer")
 def personnel_detail(user_id):
+    sync_db_from_blob(force=True)
     conn = get_db()
     person = conn.execute("SELECT * FROM Users WHERE id = ?", (user_id,)).fetchone()
     if not person or person["role"] != "personnel":
@@ -2172,6 +2235,7 @@ def release_personnel():
 @app.route("/officer/requests")
 @role_required("officer")
 def view_stress_requests():
+    sync_db_from_blob(force=True)
     conn = get_db()
     active_requests = conn.execute("""
         SELECT StressRequests.*, Users.name AS personnel_name, Users.unit AS personnel_unit
@@ -2236,6 +2300,7 @@ def advance_stress_request(request_id):
     )
     log_activity(conn, session["user_id"], f"Moved request to '{expected_next}'", req["user_id"])
     conn.commit()
+    sync_db_to_blob()
     conn.close()
     return redirect(url_for("view_stress_requests"))
 

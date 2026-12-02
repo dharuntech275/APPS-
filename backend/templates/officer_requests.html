@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APPS - Pending Requests</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=25.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=26.0">
 <script>
   (function(){
     var t = localStorage.getItem('apps_theme');
@@ -27,7 +27,7 @@
 
   {% if pending_requests %}
     {% for req in pending_requests %}
-    <div class="card" style="margin-bottom:24px; padding:28px 26px; {% if req.is_sos %}border:2px solid #ef4444; background:rgba(239,68,68,0.03); box-shadow:0 6px 20px rgba(239,68,68,0.12);{% endif %}">
+    <div class="card officer-req-card" style="margin-bottom:24px; padding:28px 26px; {% if req.is_sos %}border:2px solid #ef4444; background:rgba(239,68,68,0.03); box-shadow:0 6px 20px rgba(239,68,68,0.12);{% endif %}">
       <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px; flex-wrap:wrap;">
         <div class="avatar-circle" style="width:42px; height:42px; font-size:16px; {% if req.is_sos %}background:#dc2626; color:#ffffff;{% endif %}">
           {{ req.personnel_name[0]|upper }}

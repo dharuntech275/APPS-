@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APPS - AI 7-Day Team Burnout & Workload Forecaster</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=25.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=26.0">
 <script>
   (function(){
     var t = localStorage.getItem('apps_theme');
@@ -42,9 +42,15 @@
 
   {% include "_header.html" %}
 
+  {% if session.get('role') == 'officer' %}
+  <a href="/officer_dashboard" class="btn-back">
+    &larr; Back to Officer Dashboard
+  </a>
+  {% else %}
   <a href="/admin_dashboard" class="btn-back">
     &larr; Back to Admin Overview
   </a>
+  {% endif %}
 
   <!-- Header & Status Chip -->
   <div class="forecast-header-row" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
@@ -105,8 +111,10 @@
     </div>
 
     <!-- 7-Day Visual Bar Forecast -->
-    <div id="forecastBarsContainer" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:12px; margin-bottom:22px; align-items:end; min-height:180px; padding:24px 12px 14px; background:rgba(0,0,0,0.018); border-radius:14px; border:1px solid var(--line);">
-      <!-- Rendered dynamically via JS -->
+    <div class="forecast-bars-scroll">
+      <div id="forecastBarsContainer" style="display:grid; grid-template-columns:repeat(7, minmax(46px, 1fr)); gap:12px; margin-bottom:22px; align-items:end; min-height:180px; padding:24px 12px 14px; background:rgba(0,0,0,0.018); border-radius:14px; border:1px solid var(--line);">
+        <!-- Rendered dynamically via JS -->
+      </div>
     </div>
 
     <!-- AI Command Recommendation Banner -->

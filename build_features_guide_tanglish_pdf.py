@@ -448,6 +448,19 @@ def create_tanglish_guide_pdf(output_path="APPS_Features_Guide_Tanglish.pdf"):
     story.append(Paragraph("4. Welfare Officer Command Suite &amp; Clinical Management", h1_style))
     story.append(HRFlowable(width="100%", thickness=0.8, color=c_primary, spaceBefore=2, spaceAfter=6))
 
+    story.append(Paragraph("4.0 Officer Command Center Dashboard &amp; Interactive Menu Suite (/officer_dashboard)", h2_style))
+    story.append(Paragraph(
+        "<b>Enna Feature:</b> Laptop matrum Mobile rendukkum suit aagum modern Welfare Officer Command Center dashboard matrum upgraded Menu Bar feature cards.<br/>"
+        "<b>Epadi Work Aagudhu:</b><br/>"
+        "&bull; <b>Hero Command Banner:</b> Daily check-in count (`Checked In Today`), Unit Avg Sleep, matrum Avg Duty shift telemetry chips top-la display aagum.<br/>"
+        "&bull; <b>4-Card Executive KPI Strip:</b> Laptop-la 4 columns &amp; Mobile-la 2x2 grid-la `Total Roster`, `High Risk`, `Requests Queue`, matrum `Going Quiet` interactive cards click panni direct-ah open seiyalaam.<br/>"
+        "&bull; <b>Priority Clinical Watchlist &amp; Quick Command Tiles:</b> High Risk personnel list pakkatthileye `AI Brief` matrum `Dossier` buttons varum; 6-tile Command Deck moolam Roster, Pipeline, AI Forecaster, Going Quiet, Activity Log &amp; PDF Report quick-ah open aagum.<br/>"
+        "&bull; <b>Officer Slide-Out Menu Bar:</b> `[ Menu ]` button click panninaal Personnel Roster, Requests &amp; SOS Pipeline (live count pill-udan), Going Quiet Watchlist, AI 7-Day Forecaster, Activity Log, matrum Unit PDF Dossier rich visual cards-aaga varum.<br/>"
+        "<b>Benefit:</b> Officers mobile phone-la field-la irundhaalum laptop-la control desk-la irundhaalum zero congestion-udan super fast-ah triage action edukalaam.",
+        body_style
+    ))
+    story.append(Spacer(1, 4))
+
     story.append(Paragraph("4.1 Personnel Live Monitoring Roster &amp; Triage Filter", h2_style))
     story.append(Paragraph(
         "<b>Enna Feature:</b> Officer thanga command unit-la irukkum anaithu jawans-oda current psychological triage status-ai live-ah paarkkum central dashboard.<br/>"
@@ -849,6 +862,18 @@ def create_tanglish_guide_pdf(output_path="APPS_Features_Guide_Tanglish.pdf"):
             Paragraph("<b>Online PDF Viewers</b>", tc_bold),
             Paragraph("Public / Browser", tc_style),
             Paragraph("Direct in-browser PDF viewing via `/guide` (Features Guide) and `/documentation` (System Docs).", tc_style),
+            Paragraph("Active", tc_bold)
+        ],
+        [
+            Paragraph("<b>Officer Command UI &amp; Menu Cards</b>", tc_bold),
+            Paragraph("Officer (Laptop &amp; Mobile)", tc_style),
+            Paragraph("4-card KPI strip, Priority Clinical Watchlist, Quick Command Deck &amp; rich Menu Drawer feature cards.", tc_style),
+            Paragraph("Active", tc_bold)
+        ],
+        [
+            Paragraph("<b>Cross-Device Instant Cloud Sync</b>", tc_bold),
+            Paragraph("All Roles", tc_style),
+            Paragraph("Laptop check-ins/updates Vercel Blob vazhiyaaga mobile device-la BFCache auto-refresh moolam instant sync.", tc_style),
             Paragraph("Active", tc_bold)
         ],
     ]

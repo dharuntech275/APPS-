@@ -844,12 +844,16 @@
     </div>
 
   {% elif role == 'officer' %}
+    <a href="/officer_dashboard" class="desk-nav-item {% if p == '/officer_dashboard' %}active{% endif %}">Overview</a>
     <a href="/officer/personnel" class="desk-nav-item {% if p == '/officer/personnel' or p.startswith('/officer/personnel/') %}active{% endif %}">Personnel List</a>
     <a href="/officer/requests" class="desk-nav-item {% if p == '/officer/requests' %}active{% endif %}">
       <span>Requests</span>
-      {% if pending_count %}<span class="desk-badge">{{ pending_count }}</span>{% endif %}
+      {% if nav_requests_count %}<span class="desk-badge">{{ nav_requests_count }}</span>{% endif %}
     </a>
-    <a href="/officer/going_quiet" class="desk-nav-item {% if p == '/officer/going_quiet' %}active{% endif %}">Going Quiet</a>
+    <a href="/officer/going_quiet" class="desk-nav-item {% if p == '/officer/going_quiet' %}active{% endif %}">
+      <span>Going Quiet</span>
+      {% if nav_quiet_count %}<span class="desk-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706);">{{ nav_quiet_count }}</span>{% endif %}
+    </a>
     <a href="/admin/burnout_forecast" class="desk-nav-item {% if p == '/admin/burnout_forecast' %}active{% endif %}">AI Forecaster</a>
     <a href="/officer/activity_log" class="desk-nav-item {% if p == '/officer/activity_log' %}active{% endif %}">Activity Log</a>
     <div class="desk-dropdown">
@@ -880,7 +884,19 @@
   </nav>
 
   <div class="header-right">
-    {% if role == 'admin' %}
+    {% if role == 'officer' %}
+      {% if nav_sos_count and nav_sos_count > 0 %}
+      <a href="/officer/requests" class="officer-sos-header-pill" style="text-decoration:none;" title="Urgent Emergency SOS Alert Active">
+        <span class="radar-pulse-dot" style="width:7px; height:7px; background:#ef4444; box-shadow:0 0 0 3px rgba(239,68,68,0.3);"></span>
+        <span>SOS ({{ nav_sos_count }})</span>
+      </a>
+      {% elif nav_requests_count and nav_requests_count > 0 %}
+      <a href="/officer/requests" class="ai-nav-pill-btn officer-req-pill-desktop" style="text-decoration:none;" title="Open Pending Welfare Requests">
+        <span class="ai-pill-icon" style="display:inline-flex; align-items:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="ai-pill-text">Requests ({{ nav_requests_count }})</span>
+      </a>
+      {% endif %}
+    {% elif role == 'admin' %}
     <a href="/admin/burnout_forecast" class="ai-nav-pill-btn" style="text-decoration:none;" title="Open AI 7-Day Team Burnout Forecaster">
       <span class="ai-pill-icon" style="display:inline-flex; align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
       <span class="ai-pill-text">AI Forecaster</span>
@@ -919,7 +935,7 @@
 
 <nav id="navDrawer" class="nav-drawer" aria-label="Main Navigation">
   <div class="sidebar-brand-box">
-    <a href="{% if role == 'admin' %}/admin_dashboard{% elif role == 'officer' %}/officer/personnel{% else %}/dashboard{% endif %}" class="sidebar-brand-link" aria-label="APPS Home">
+    <a href="{% if role == 'admin' %}/admin_dashboard{% elif role == 'officer' %}/officer_dashboard{% else %}/dashboard{% endif %}" class="sidebar-brand-link" aria-label="APPS Home">
       <div class="sidebar-brand-badge">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -1152,32 +1168,128 @@
     {% endif %}
 
   {% elif role == 'officer' %}
-    <a href="/officer/personnel" class="nav-item {% if p == '/officer/personnel' or p.startswith('/officer/personnel/') %}active{% endif %}">
-      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <span>Personnel List</span>
+    <a href="/officer_dashboard" class="nav-item nav-item-home {% if p == '/officer_dashboard' %}active{% endif %}" onclick="closeNavDrawer();">
+      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+      <span style="flex:1;">Officer Command Center</span>
+      {% if p == '/officer_dashboard' %}<span class="nav-active-pill">Active</span>{% endif %}
     </a>
-    <a href="/officer/requests" class="nav-item {% if p == '/officer/requests' %}active{% endif %}">
-      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span style="flex:1;">Requests</span>
-      {% if pending_count %}<span class="nav-badge">{{ pending_count }}</span>{% endif %}
-    </a>
-    <a href="/officer/going_quiet" class="nav-item {% if p == '/officer/going_quiet' %}active{% endif %}">
-      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
-      <span>Going Quiet</span>
-    </a>
-    <a href="/admin/burnout_forecast" class="nav-item {% if p == '/admin/burnout_forecast' %}active{% endif %}">
-      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      <span>AI Burnout Forecaster</span>
-    </a>
-    <a href="/officer/activity_log" class="nav-item {% if p == '/officer/activity_log' %}active{% endif %}">
-      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-      <span>Activity Log</span>
-    </a>
-    <div class="nav-section">Reports</div>
-    <a href="/officer/export_report" class="nav-item sub">
-      <svg class="nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      <span>Download PDF</span>
-    </a>
+
+    <div class="nav-section">Command &amp; Clinical Tools</div>
+    <div class="drawer-feature-cards">
+      <!-- Officer Feature 1: Personnel Roster -->
+      <a href="/officer/personnel" class="drawer-feat-card feat-officer-roster {% if p == '/officer/personnel' or p.startswith('/officer/personnel/') %}active{% endif %}" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-roster">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-officer">{{ nav_officer_total or 0 }} Members{% if nav_officer_high %} &bull; {{ nav_officer_high }} High{% endif %}</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">Personnel Roster</div>
+          <div class="feat-desc">Live triage filters, sleep &amp; duty telemetry &amp; clinical dossiers</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Open Personnel Roster</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+      <!-- Officer Feature 2: Request & SOS Pipeline -->
+      <a href="/officer/requests" class="drawer-feat-card feat-officer-requests {% if p == '/officer/requests' %}active{% endif %} {% if nav_sos_count and nav_sos_count > 0 %}feat-sos{% endif %}" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge {% if nav_sos_count and nav_sos_count > 0 %}feat-badge-sos{% else %}feat-badge-requests{% endif %}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          {% if nav_sos_count and nav_sos_count > 0 %}
+            <span class="feat-status-pill feat-pill-urgent"><span class="radar-pulse-dot" style="width:6px; height:6px; background:#dc2626;"></span> {{ nav_sos_count }} SOS Live</span>
+          {% else %}
+            <span class="feat-status-pill feat-pill-results">{{ nav_requests_count or 0 }} Active</span>
+          {% endif %}
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">Requests &amp; SOS Pipeline</div>
+          <div class="feat-desc">Triage welfare inquiries, AI case briefs &amp; distress beacons</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Manage Pipeline</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+      <!-- Officer Feature 3: Going Quiet Watchlist -->
+      <a href="/officer/going_quiet" class="drawer-feat-card feat-officer-quiet {% if p == '/officer/going_quiet' %}active{% endif %}" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-quiet">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-snapshot">{{ nav_quiet_count or 0 }} Quiet</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">Going Quiet Watchlist</div>
+          <div class="feat-desc">Detect disengaged members missing recent check-ins</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Inspect Watchlist</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+      <!-- Officer Feature 4: AI 7-Day Burnout Forecaster -->
+      <a href="/admin/burnout_forecast" class="drawer-feat-card feat-ai {% if p == '/admin/burnout_forecast' %}active{% endif %}" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-ai">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-live"><span class="radar-pulse-dot" style="width:6px; height:6px;"></span> 7-Day AI</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">AI Burnout Forecaster</div>
+          <div class="feat-desc">Predictive workload strain trajectory &amp; unit rotation insights</div>
+        </div>
+        <div class="feat-action-link">
+          <span>View Forecast</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+      <!-- Officer Feature 5: Activity Audit Log -->
+      <a href="/officer/activity_log" class="drawer-feat-card feat-officer-log {% if p == '/officer/activity_log' %}active{% endif %}" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-log">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-relax">Audit Trail</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">Officer Activity Log</div>
+          <div class="feat-desc">Counseling notes, case reviews &amp; pipeline history</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Review Activity Log</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+    </div>
+
+    <div class="nav-section">Official Briefing Reports</div>
+    <div class="drawer-feature-cards">
+      <a href="/officer/export_report" class="drawer-feat-card feat-officer-pdf" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-officer">PDF Dossier</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">Unit Assessment Report</div>
+          <div class="feat-desc">Download official unit welfare &amp; clinical briefing PDF</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Download PDF Report</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+    </div>
 
   {% elif role == 'admin' %}
     <a href="/admin_dashboard" class="nav-item {% if p == '/admin_dashboard' %}active{% endif %}">

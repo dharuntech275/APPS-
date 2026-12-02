@@ -435,7 +435,7 @@ def create_docs_pdf(output_path="APPS_System_Documentation.pdf"):
         [
             Paragraph("<code>officer_dashboard.html</code>", code_style),
             Paragraph("<code>/officer_dashboard</code>", code_style),
-            Paragraph("Welfare Officer primary station. Summary counters, urgent triage alert queue, going quiet counter, workload indicators.", table_cell)
+            Paragraph("Executive Officer Command Center featuring Hero telemetry chips, 4-card KPI strip, SOS &amp; request alert banners, Priority Clinical Watchlist with 1-click AI Case Briefs, Risk Distribution chart, and Quick Command Tiles.", table_cell)
         ],
         [
             Paragraph("<code>officer_personnel.html</code>", code_style),
@@ -863,6 +863,20 @@ def create_docs_pdf(output_path="APPS_System_Documentation.pdf"):
                       "Engineered responsive 2-column executive command grid for desktop and touch-optimized mobile drawer. "
                       "Features direct credential login with cryptographic PBKDF2 salting, unit-verified self-service recovery, and zero-overhead authentication flow.", tc_feat),
             Paragraph("Delivers friction-free soldier operational access, eliminating authentication lag while maintaining defense-grade cryptographic data security.", tc_feat)
+        ],
+        [
+            Paragraph("<b>Officer Command UI/UX</b>", tc_feat),
+            Paragraph("<b>Officer Command Dashboard &amp; Interactive Menu Suite (Laptop &amp; Mobile):</b><br/>"
+                      "Redesigned <code>officer_dashboard.html</code> and officer slide-out menu drawer (<code>_header.html</code>) with a modern Hero Command Banner, 4-Card Executive KPI Strip, "
+                      "Priority Clinical Watchlist with 1-click AI Case Brief triggers, Quick Command Action Tiles, live SOS &amp; Going Quiet status pills, and subpage mobile alignment across Requests, Roster, and Forecaster.", tc_feat),
+            Paragraph("Elevates welfare officer clinical triage speed and delivers cohesive command ergonomics across widescreen laptops and compact mobile screens.", tc_feat)
+        ],
+        [
+            Paragraph("<b>Cloud Sync &amp; Mobile UX</b>", tc_feat),
+            Paragraph("<b>Instant Cross-Device Sync, AI Companion &amp; Mobile Telemetry Alignment:</b><br/>"
+                      "Enforced immediate <code>sync_db_to_blob()</code> cloud push on check-in and request updates with BFCache auto-refresh so laptop updates appear instantaneously on mobile phones. "
+                      "Polished AI Wellness Companion chat pill UI &amp; health NLP topics, proportional mobile Auth cards, inline Results telemetry dates, and Crisis SOS mobile layout.", tc_feat),
+            Paragraph("Guarantees zero latency between desktop check-ins and mobile views alongside crystal-clear smartphone usability.", tc_feat)
         ],
     ]
     t_feat = Table(features_added_data, colWidths=[90, 240, printable_width - 330], repeatRows=1)
