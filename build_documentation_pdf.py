@@ -460,7 +460,7 @@ def create_docs_pdf(output_path="APPS_System_Documentation.pdf"):
         [
             Paragraph("<code>officer_activity_log.html</code>", code_style),
             Paragraph("<code>/officer/activity_log</code>", code_style),
-            Paragraph("Immutable audit trail displaying officer actions, counseling notes, case reviews, and request pipeline status transitions.", table_cell)
+            Paragraph("Interactive audit log with 4 KPI summary cards, live search, category filters, color-coded Date Timeline &amp; Group-by-Personnel accordion view.", table_cell)
         ],
         [
             Paragraph("<code>admin_dashboard.html</code>", code_style),
@@ -866,10 +866,11 @@ def create_docs_pdf(output_path="APPS_System_Documentation.pdf"):
         ],
         [
             Paragraph("<b>Officer Command UI/UX</b>", tc_feat),
-            Paragraph("<b>Officer Command Dashboard &amp; Interactive Menu Suite (Laptop &amp; Mobile):</b><br/>"
-                      "Redesigned <code>officer_dashboard.html</code> and officer slide-out menu drawer (<code>_header.html</code>) with a modern Hero Command Banner, 4-Card Executive KPI Strip, "
-                      "Priority Clinical Watchlist with 1-click AI Case Brief triggers, Quick Command Action Tiles, live SOS &amp; Going Quiet status pills, and subpage mobile alignment across Requests, Roster, and Forecaster.", tc_feat),
-            Paragraph("Elevates welfare officer clinical triage speed and delivers cohesive command ergonomics across widescreen laptops and compact mobile screens.", tc_feat)
+            Paragraph("<b>Officer Command Dashboard, Menu Suite &amp; Audit Timeline (Laptop &amp; Mobile):</b><br/>"
+                      "Redesigned <code>officer_dashboard.html</code> and officer slide-out menu drawer (<code>_header.html</code>) with Hero telemetry chips, 4-Card Executive KPI Strip, "
+                      "Priority Clinical Watchlist with 1-click AI Case Briefs, and Quick Command Tiles. Transformed <code>officer_activity_log.html</code> into a filterable Date-Grouped Timeline &amp; "
+                      "Group-by-Personnel accordion with color-coded stage pills and direct dossier links.", tc_feat),
+            Paragraph("Elevates welfare officer triage clarity even across 100+ actions and multiple personnel on both laptops and mobile smartphones.", tc_feat)
         ],
         [
             Paragraph("<b>Cloud Sync &amp; Mobile UX</b>", tc_feat),

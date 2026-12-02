@@ -2090,8 +2090,8 @@ def officer_going_quiet():
 def officer_activity_log():
     sync_db_from_blob(force=True)
     conn = get_db()
-    entries = conn.execute("""
-        SELECT ActivityLog.*, Users.name AS target_name
+    rows = conn.execute("""
+        SELECT ActivityLog.*, Users.name AS target_name, Users.unit AS target_unit
         FROM ActivityLog
         LEFT JOIN Users ON ActivityLog.target_user_id = Users.id
         WHERE ActivityLog.actor_id = ?
@@ -2099,8 +2099,135 @@ def officer_activity_log():
         LIMIT 100
     """, (session["user_id"],)).fetchall()
     conn.close()
-    return render_template("officer_activity_log.html",
-                           officer_name=session["user_name"], entries=entries)
+
+    today_iso = today_local().isoformat()
+    yesterday_iso = (today_local() - timedelta(days=1)).isoformat()
+
+    entries = []
+    date_groups_map = {}
+    personnel_groups_map = {}
+
+    for r in rows:
+        item = dict(r)
+        raw_ts = str(item.get("created_at") or "").strip()
+        date_iso = raw_ts[:10] if len(raw_ts) >= 10 else today_iso
+        time_label = ""
+        try:
+            dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+            date_iso = dt.strftime("%Y-%m-%d")
+            time_label = dt.strftime("%I:%M %p").lstrip("0")
+        except Exception:
+            if "T" in raw_ts and len(raw_ts) >= 16:
+                time_label = raw_ts[11:16]
+
+        if date_iso == today_iso:
+            date_label = "Today"
+        elif date_iso == yesterday_iso:
+            date_label = "Yesterday"
+        else:
+            try:
+                date_label = date.fromisoformat(date_iso).strftime("%d %b %Y")
+            except Exception:
+                date_label = date_iso
+
+        action_txt = str(item.get("action") or "")
+        act_lower = action_txt.lower()
+
+        if "closed" in act_lower:
+            category = "request"
+            badge_label = "Closed"
+            tone = "green"
+        elif "resolved" in act_lower:
+            category = "request"
+            badge_label = "Resolved"
+            tone = "green"
+        elif "in progress" in act_lower:
+            category = "request"
+            badge_label = "In Progress"
+            tone = "blue"
+        elif "acknowledged" in act_lower:
+            category = "request"
+            badge_label = "Acknowledged"
+            tone = "indigo"
+        elif "moved request" in act_lower:
+            category = "request"
+            badge_label = "Stage Update"
+            tone = "blue"
+        elif "counseling note" in act_lower or "note" in act_lower:
+            category = "counseling"
+            badge_label = "Counseling Note"
+            tone = "violet"
+        elif "sos" in act_lower:
+            category = "case"
+            badge_label = "SOS Alert"
+            tone = "red"
+        elif "claimed" in act_lower:
+            category = "case"
+            badge_label = "Case Claimed"
+            tone = "amber"
+        else:
+            category = "case"
+            badge_label = "System Action"
+            tone = "slate"
+
+        target_name = item.get("target_name") or "General / System"
+        target_unit = item.get("target_unit") or ""
+        target_uid = item.get("target_user_id")
+
+        enriched = {
+            "id": item.get("id"),
+            "action": action_txt,
+            "details": item.get("details") or "",
+            "target_user_id": target_uid,
+            "target_name": target_name,
+            "target_unit": target_unit,
+            "date_iso": date_iso,
+            "date_label": date_label,
+            "time_label": time_label or raw_ts,
+            "raw_ts": raw_ts,
+            "category": category,
+            "badge_label": badge_label,
+            "tone": tone,
+        }
+        entries.append(enriched)
+
+        if date_iso not in date_groups_map:
+            date_groups_map[date_iso] = {
+                "date_iso": date_iso,
+                "date_label": date_label,
+                "records": []
+            }
+        date_groups_map[date_iso]["records"].append(enriched)
+
+        p_key = str(target_uid or target_name)
+        if p_key not in personnel_groups_map:
+            personnel_groups_map[p_key] = {
+                "target_user_id": target_uid,
+                "target_name": target_name,
+                "target_unit": target_unit,
+                "last_date_label": date_label,
+                "last_time_label": enriched["time_label"],
+                "last_tone": tone,
+                "last_badge": badge_label,
+                "records": []
+            }
+        personnel_groups_map[p_key]["records"].append(enriched)
+
+    stats = {
+        "total": len(entries),
+        "request_count": sum(1 for e in entries if e["category"] == "request"),
+        "counseling_count": sum(1 for e in entries if e["category"] == "counseling"),
+        "personnel_count": len({e["target_user_id"] for e in entries if e["target_user_id"]}),
+    }
+
+    return render_template(
+        "officer_activity_log.html",
+        officer_name=session["user_name"],
+        entries=entries,
+        date_groups=list(date_groups_map.values()),
+        personnel_groups=list(personnel_groups_map.values()),
+        stats=stats,
+    )
 
 
 @app.route("/officer/personnel/<int:user_id>")

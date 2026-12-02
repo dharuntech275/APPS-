@@ -505,6 +505,16 @@ def create_tanglish_guide_pdf(output_path="APPS_Features_Guide_Tanglish.pdf"):
         body_style
     ))
 
+    story.append(Spacer(1, 4))
+    story.append(Paragraph("4.6 Interactive Activity &amp; Audit Log (/officer/activity_log)", h2_style))
+    story.append(Paragraph(
+        "<b>Enna Feature:</b> Plain list-aaga illamal, niraya personnel actions irundhaalum easy-ah understand panna koodiya Date-Grouped Vertical Timeline matrum `By Personnel` accordion audit view.<br/>"
+        "<b>Epadi Work Aagudhu:</b> Top-la 4 KPI summary cards (`Total Actions`, `Personnel Assisted`, `Request Updates`, `Counseling Notes`) varum. "
+        "Search bar, category filter chips (`Request Stages`, `Counseling Notes`, `Case Reviews`), color-coded stage badges, formatted 12-hour timestamps, matrum `By Personnel` grouping switch laptop &amp; mobile-la crisp-ah work aagum.<br/>"
+        "<b>Benefit:</b> 100+ audit records irundhaalum oru kurippitta member-oda history-ai 1 second-la isolate panni dossier open seiyalaam.",
+        body_style
+    ))
+
     # =========================================================================
     # SECTION 5: SENIOR ADMIN COMMAND HEADQUARTERS
     # =========================================================================
