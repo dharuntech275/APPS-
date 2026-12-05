@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APPS - Personnel List</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=27.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=28.0">
 <style>
   /* ===== Personnel list (roomier layout) ===== */
   .p-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px;}
@@ -12,11 +12,13 @@
   .p-count{font-family:'Helvetica Neue',Arial,sans-serif; font-size:12px; color:var(--steel);}
   .p-count b{color:var(--ink);}
 
-  .p-toolbar{display:grid; grid-template-columns:1fr auto; gap:12px; margin-bottom:16px;}
-  .p-toolbar #searchBox{grid-column:1 / -1; width:100%; box-sizing:border-box;}
+  .p-toolbar{display:grid; grid-template-columns:1fr auto; gap:12px; margin-bottom:18px;}
+  .p-toolbar .p-search-wrap{grid-column:1 / -1; position:relative; width:100%; box-sizing:border-box;}
+  .p-search-icon{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--steel); pointer-events:none;}
+  .p-toolbar #searchBox{width:100%; box-sizing:border-box; padding-left:40px !important;}
   .p-toolbar input, .p-toolbar select{
-    font-family:'Helvetica Neue',Arial,sans-serif; font-size:13px; color:var(--ink);
-    padding:11px 14px; border:1px solid var(--line); border-radius:9px; background:#fff; min-width:0;
+    font-family:'Plus Jakarta Sans',Arial,sans-serif; font-size:13.5px; color:var(--ink);
+    padding:11px 14px; border:1.5px solid var(--line); border-radius:11px; background:#fff; min-width:0; height:44px; box-sizing:border-box;
   }
   .p-toolbar #sortSelect {
     min-width: 215px;
@@ -79,7 +81,7 @@
       align-items: center !important;
       gap: 12px;
     }
-    .p-toolbar #searchBox {
+    .p-toolbar .p-search-wrap {
       grid-column: 1 / 2 !important;
       margin-bottom: 0 !important;
     }
@@ -90,42 +92,39 @@
 
   @media (max-width: 760px) {
     .command-filter-bar {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      gap: 6px;
-      padding: 2px 0 6px;
-      margin-top: 8px;
-      margin-bottom: 14px;
-      width: 100%;
-    }
-    .command-filter-bar::-webkit-scrollbar {
-      display: none;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      padding: 0 !important;
+      margin-top: 8px !important;
+      margin-bottom: 14px !important;
+      width: 100% !important;
+      overflow: visible !important;
     }
     .filter-pill-btn {
-      flex: 1 1 auto;
-      justify-content: center;
-      padding: 7px 10px;
-      font-size: 11.5px;
-      border-radius: 12px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      min-width: 0;
+      width: 100% !important;
+      justify-content: space-between !important;
+      padding: 9px 11px !important;
+      font-size: 12px !important;
+      border-radius: 12px !important;
+      white-space: nowrap !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
     }
     .filter-pill-count {
-      font-size: 10px;
-      padding: 1px 6px;
+      font-size: 11px !important;
+      padding: 2px 7px !important;
     }
 
     .p-toolbar {
       grid-template-columns: 1fr auto;
       gap: 10px;
     }
-    .p-toolbar #searchBox {
+    .p-toolbar .p-search-wrap {
       grid-column: 1 / -1;
+      width: 100%;
+    }
+    .p-toolbar #searchBox {
       width: 100%;
     }
     .p-toolbar input, .p-toolbar select {
@@ -202,7 +201,7 @@
       grid-template-columns: 1fr auto;
       gap: 8px;
     }
-    .p-toolbar #searchBox {
+    .p-toolbar .p-search-wrap {
       grid-column: 1 / -1;
     }
     .p-toolbar #sortSelect {
@@ -215,16 +214,16 @@
       font-size: 12.5px;
     }
     .command-filter-bar {
-      gap: 4px;
+      gap: 7px !important;
     }
     .filter-pill-btn {
-      padding: 6px 7px;
-      font-size: 11px;
-      gap: 4px;
+      padding: 8px 10px !important;
+      font-size: 11.5px !important;
+      gap: 5px !important;
     }
     .filter-pill-count {
-      font-size: 9.5px;
-      padding: 1px 5px;
+      font-size: 10.5px !important;
+      padding: 2px 6px !important;
     }
     .p-head {
       flex-direction: row;
@@ -326,32 +325,56 @@
     </div>
 
     <!-- Segmented Command Filter Bar -->
-    <div class="command-filter-bar">
-      <button type="button" class="filter-pill-btn active" data-risk="" onclick="setPillRisk('', this)">
-        <span>All Units</span>
+    <div class="command-filter-bar" role="group" aria-label="Filter personnel by stress risk level">
+      <button type="button" class="filter-pill-btn pill-all active" data-risk="" onclick="setPillRisk('', this)">
+        <span class="pill-label-wrap">
+          <span>All Units</span>
+        </span>
         <span class="filter-pill-count">{{ total }}</span>
       </button>
-      <button type="button" class="filter-pill-btn" data-risk="High" onclick="setPillRisk('High', this)">
-        <span class="radar-pulse-dot pulse-high" style="width:6px; height:6px;"></span>
-        <span>High Risk</span>
+      <button type="button" class="filter-pill-btn pill-high" data-risk="High" onclick="setPillRisk('High', this)">
+        <span class="pill-label-wrap">
+          <span class="risk-pill-dot dot-high"></span>
+          <span>High Risk</span>
+        </span>
+        <span class="filter-pill-count">{{ high_count|default(0) }}</span>
       </button>
-      <button type="button" class="filter-pill-btn" data-risk="Medium" onclick="setPillRisk('Medium', this)">
-        <span class="radar-pulse-dot" style="width:6px; height:6px; background:var(--signal-med);"></span>
-        <span>Medium</span>
+      <button type="button" class="filter-pill-btn pill-medium" data-risk="Medium" onclick="setPillRisk('Medium', this)">
+        <span class="pill-label-wrap">
+          <span class="risk-pill-dot dot-medium"></span>
+          <span>Medium Risk</span>
+        </span>
+        <span class="filter-pill-count">{{ medium_count|default(0) }}</span>
       </button>
-      <button type="button" class="filter-pill-btn" data-risk="Low" onclick="setPillRisk('Low', this)">
-        <span class="radar-pulse-dot" style="width:6px; height:6px; background:var(--signal-low);"></span>
-        <span>Low</span>
+      <button type="button" class="filter-pill-btn pill-low" data-risk="Low" onclick="setPillRisk('Low', this)">
+        <span class="pill-label-wrap">
+          <span class="risk-pill-dot dot-low"></span>
+          <span>Low Risk</span>
+        </span>
+        <span class="filter-pill-count">{{ low_count|default(0) }}</span>
       </button>
+      {% if pending_count and pending_count > 0 %}
+      <button type="button" class="filter-pill-btn pill-pending" data-risk="Pending" onclick="setPillRisk('Pending', this)">
+        <span class="pill-label-wrap">
+          <span class="risk-pill-dot dot-pending"></span>
+          <span>Pending</span>
+        </span>
+        <span class="filter-pill-count">{{ pending_count }}</span>
+      </button>
+      {% endif %}
     </div>
 
     <div class="p-toolbar">
-      <input id="searchBox" type="text" placeholder="Search by name or unit..." oninput="filterTable()" autocomplete="off">
+      <div class="p-search-wrap">
+        <svg class="p-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchBox" type="text" placeholder="Search by name or unit..." oninput="filterTable()" autocomplete="off">
+      </div>
       <select id="riskFilter" onchange="syncPillFromSelect(); filterTable();" style="display:none;">
         <option value="">All Risk</option>
         <option value="High">High</option>
         <option value="Medium">Medium</option>
         <option value="Low">Low</option>
+        <option value="Pending">Pending</option>
       </select>
       <select id="sortSelect" onchange="sortRows()">
         <option value="default">Sort: Risk (High first)</option>
@@ -393,7 +416,9 @@
         <div class="p-stat s2"><span class="v">{% if p.duty_hours is not none %}{{ '%.1f'|format(p.duty_hours|float) }}<small>h</small>{% else %}&mdash;{% endif %}</span><span class="l">Duty</span></div>
 
         <div class="p-status">
-          <span class="risk-tag badge-{{ risk_cls }}">{{ p.stress_level or 'Pending' }}</span>
+          <span class="risk-tag badge-{{ risk_cls }}">
+            {% if p.stress_level in ['High', 'Medium', 'Low'] %}{{ p.stress_level }} Risk{% else %}Pending{% endif %}
+          </span>
           <span class="p-eng e-{{ (p.engagement_label or 'new')|lower }}"><i></i>{{ p.engagement_label or 'New' }}</span>
         </div>
       </a>

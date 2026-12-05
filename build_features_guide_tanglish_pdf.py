@@ -463,10 +463,10 @@ def create_tanglish_guide_pdf(output_path="APPS_Features_Guide_Tanglish.pdf"):
 
     story.append(Paragraph("4.1 Personnel Live Monitoring Roster &amp; Triage Filter", h2_style))
     story.append(Paragraph(
-        "<b>Enna Feature:</b> Officer thanga command unit-la irukkum anaithu jawans-oda current psychological triage status-ai live-ah paarkkum central dashboard.<br/>"
-        "<b>Epadi Work Aagudhu:</b> Personnel list table-la ovvoru jawan-oda Name, Service Unit, Latest Sleep, Stress Level, Heart Rate, Triage Tag (High/Medium/Low), matrum Action link display aagum. "
-        "Search bar matrum filter moolam High Risk jawans-ai mattum instant-ah isolate panni paarkkalaam.<br/>"
-        "<b>Benefit:</b> 100+ jawans irundhalum, risk-la irukkum 3 jawan-ai 2 seconds-la identify panna mudiyum.",
+        "<b>Enna Feature:</b> Officer thanga command unit-la irukkum anaithu jawans-oda current psychological triage status-ai live-ah paarkkum central roster.<br/>"
+        "<b>Epadi Work Aagudhu:</b> Search bar melaye color-coded <b>All Units</b>, <b>High Risk</b> (Red), <b>Medium Risk</b> (Amber), matrum <b>Low Risk</b> (Green) pills live counts-udan high-contrast-la theriyum (Mobile-la crisp 2x2 grid). "
+        "Personnel row-la Name, Unit, Sleep, Duty, Triage Tag (`High Risk`/`Medium Risk`/`Low Risk`), matrum direct dossier link display aagum.<br/>"
+        "<b>Benefit:</b> 100+ jawans irundhalum, High Risk &amp; Low Risk jawans-ai Light/Dark mode matrum Laptop/Mobile-la 2 seconds-la isolate panni paarkkalaam.",
         body_style
     ))
 

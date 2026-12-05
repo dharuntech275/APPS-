@@ -2020,9 +2020,22 @@ def officer_personnel_list():
             p["days_since_checkin"] = None
         personnel.append(p)
 
-    return render_template("officer_personnel.html", personnel=personnel,
-                           tags_by_user=tags_by_user, all_tags=all_tags,
-                           total=len(personnel))
+    high_count = sum(1 for p in personnel if p["stress_level"] == "High")
+    medium_count = sum(1 for p in personnel if p["stress_level"] == "Medium")
+    low_count = sum(1 for p in personnel if p["stress_level"] == "Low")
+    pending_count = sum(1 for p in personnel if p["stress_level"] not in ("High", "Medium", "Low"))
+
+    return render_template(
+        "officer_personnel.html",
+        personnel=personnel,
+        tags_by_user=tags_by_user,
+        all_tags=all_tags,
+        total=len(personnel),
+        high_count=high_count,
+        medium_count=medium_count,
+        low_count=low_count,
+        pending_count=pending_count,
+    )
 
 
 @app.route("/officer/going_quiet")

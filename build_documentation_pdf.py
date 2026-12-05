@@ -440,7 +440,7 @@ def create_docs_pdf(output_path="APPS_System_Documentation.pdf"):
         [
             Paragraph("<code>officer_personnel.html</code>", code_style),
             Paragraph("<code>/officer/personnel</code>", code_style),
-            Paragraph("Comprehensive roster view of all unit personnel. Displays unit badge, last check-in status, physiological metrics, and direct dossier profile link.", table_cell)
+            Paragraph("Comprehensive roster view with color-coded High/Medium/Low Risk filter pills (live headcounts &amp; mobile 2-col grid), icon search toolbar, triage badges, and direct dossier links.", table_cell)
         ],
         [
             Paragraph("<code>personnel_detail.html</code>", code_style),
