@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APPS - Officer Activity &amp; Audit Log</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=29.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30.0">
 <script>
   (function(){
     var t = localStorage.getItem('apps_theme');
@@ -84,11 +84,26 @@
     </div>
 
     <div class="log-filter-row">
-      <div class="log-cat-pills">
-        <button type="button" class="log-cat-pill active" data-cat="all" onclick="setLogCategory('all', this)">All Activity</button>
-        <button type="button" class="log-cat-pill" data-cat="request" onclick="setLogCategory('request', this)">Request Stages</button>
-        <button type="button" class="log-cat-pill" data-cat="counseling" onclick="setLogCategory('counseling', this)">Counseling Notes</button>
-        <button type="button" class="log-cat-pill" data-cat="case" onclick="setLogCategory('case', this)">Case Reviews</button>
+      <div class="log-cat-pills" role="group" aria-label="Filter activity by category">
+        <button type="button" class="log-cat-pill cat-all active" data-cat="all" onclick="setLogCategory('all', this)">
+          <span>All Activity</span>
+          <span class="log-cat-count">{{ stats.total }}</span>
+        </button>
+        <button type="button" class="log-cat-pill cat-request" data-cat="request" onclick="setLogCategory('request', this)">
+          <span class="log-cat-dot dot-cat-blue"></span>
+          <span>Request Stages</span>
+          <span class="log-cat-count">{{ stats.request_count }}</span>
+        </button>
+        <button type="button" class="log-cat-pill cat-counseling" data-cat="counseling" onclick="setLogCategory('counseling', this)">
+          <span class="log-cat-dot dot-cat-violet"></span>
+          <span>Counseling Notes</span>
+          <span class="log-cat-count">{{ stats.counseling_count }}</span>
+        </button>
+        <button type="button" class="log-cat-pill cat-case" data-cat="case" onclick="setLogCategory('case', this)">
+          <span class="log-cat-dot dot-cat-amber"></span>
+          <span>Case Reviews</span>
+          <span class="log-cat-count">{{ (stats.total - stats.request_count - stats.counseling_count) if (stats.total - stats.request_count - stats.counseling_count) > 0 else 0 }}</span>
+        </button>
       </div>
       <span class="log-showing-count">Showing <strong id="logVisibleCount">{{ entries|length }}</strong> of {{ entries|length }}</span>
     </div>
