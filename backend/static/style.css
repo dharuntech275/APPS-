@@ -12877,13 +12877,13 @@ html.dark .filter-pill-btn.pill-all .filter-pill-count {
   color: #991b1b !important;
 }
 html.dark .filter-pill-btn.pill-high {
-  background: rgba(239, 68, 68, 0.16) !important;
-  border-color: rgba(248, 113, 113, 0.45) !important;
-  color: #fca5a5 !important;
+  background: rgba(239, 68, 68, 0.24) !important;
+  border-color: rgba(248, 113, 113, 0.72) !important;
+  color: #fecaca !important;
 }
 html.dark .filter-pill-btn.pill-high .filter-pill-count {
-  background: rgba(239, 68, 68, 0.32) !important;
-  color: #fecaca !important;
+  background: rgba(239, 68, 68, 0.42) !important;
+  color: #ffffff !important;
 }
 .filter-pill-btn.pill-high.active {
   background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
@@ -13008,4 +13008,69 @@ html.dark .p-status .risk-tag.badge-low {
   .filter-pill-btn.pill-pending {
     grid-column: 1 / -1 !important;
   }
+}
+
+/* Search Box, Sort Dropdown & Reset Uniform Vertical Geometry (Override .card input/select globals) */
+.card .p-toolbar {
+  display: grid !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 18px !important;
+}
+.card .p-toolbar .p-search-wrap {
+  position: relative !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.card .p-toolbar .p-search-icon {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+.card .p-toolbar input#searchBox {
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 16px 0 42px !important;
+  line-height: 42px !important;
+  font-size: 13.5px !important;
+  border-radius: 11px !important;
+  box-sizing: border-box !important;
+}
+.card .p-toolbar select#sortSelect {
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 32px 0 14px !important;
+  line-height: 42px !important;
+  font-size: 13.5px !important;
+  border-radius: 11px !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+}
+.card .p-toolbar .p-reset {
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  border-radius: 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+.card .log-search-input {
+  margin: 0 !important;
+  height: 42px !important;
+  padding: 0 14px 0 40px !important;
+  line-height: 40px !important;
 }
