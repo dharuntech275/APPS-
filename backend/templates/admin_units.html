@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APPS - Unit Breakdown</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=31.0">
 <script>
   (function(){
     var t = localStorage.getItem('apps_theme');
@@ -19,32 +19,64 @@
 
   {% include "_header.html" %}
 
-  <h2 class="page-title" style="margin-bottom:24px;">Unit-Wise Breakdown</h2>
+  <div class="officer-subpage-topbar">
+    <a href="/admin_dashboard" class="btn-back" style="margin-bottom:0;">
+      &larr; Back to Organization Overview
+    </a>
+    <a href="/admin/export_report" class="btn-outline officer-sub-export-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Command PDF Report</span>
+    </a>
+  </div>
 
-  <div class="card">
+  <div class="admin-sub-head">
+    <div>
+      <h2 class="page-title" style="margin:0;">Unit-Wise Breakdown</h2>
+      <p class="admin-sub-desc">Select an operational unit to inspect individual personnel telemetry and stress readiness.</p>
+    </div>
+    <span class="admin-count-badge">{{ unit_summary|length }} Unit{% if unit_summary|length != 1 %}s{% endif %}</span>
+  </div>
+
+  <div class="card admin-units-card">
   {% if unit_summary %}
-  <div class="admin-units-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:18px; margin-top:8px;">
+  <div class="admin-units-grid">
     {% for unit, counts in unit_summary.items() %}
+    {% set unit_assessed = counts.High + counts.Medium + counts.Low %}
     <div class="unit-summary-tile" onclick="window.location='{{ url_for('admin_unit_detail', unit_name=unit) }}'">
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div class="unit-tile-top">
         <strong class="unit-title">{{ unit }}</strong>
-        <span class="unit-count-pill">{{ counts.total }} personnel</span>
+        <span class="unit-count-pill">{{ counts.total }} member{% if counts.total != 1 %}s{% endif %}</span>
       </div>
 
-      <div style="display:flex; justify-content:space-between; text-align:center;">
-        <div>
-          <div style="color:var(--signal-high); font-weight:700; font-size:16px;">{{ counts.High }}</div>
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.04em; color:var(--steel);">HIGH</div>
+      <div class="unit-tile-metrics">
+        <div class="unit-mini-box box-high">
+          <div class="unit-mini-num">{{ counts.High }}</div>
+          <div class="unit-mini-lbl">HIGH</div>
         </div>
-        <div>
-          <div style="color:var(--signal-med); font-weight:700; font-size:16px;">{{ counts.Medium }}</div>
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.04em; color:var(--steel);">MEDIUM</div>
+        <div class="unit-mini-box box-med">
+          <div class="unit-mini-num">{{ counts.Medium }}</div>
+          <div class="unit-mini-lbl">MEDIUM</div>
         </div>
-        <div>
-          <div style="color:var(--signal-low); font-weight:700; font-size:16px;">{{ counts.Low }}</div>
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.04em; color:var(--steel);">LOW</div>
+        <div class="unit-mini-box box-low">
+          <div class="unit-mini-num">{{ counts.Low }}</div>
+          <div class="unit-mini-lbl">LOW</div>
         </div>
+      </div>
+
+      <div class="unit-tile-bar">
+        {% if unit_assessed > 0 %}
+          {% if counts.High > 0 %}<span class="seg-high" style="width:{{ (counts.High / unit_assessed * 100)|round(1) }}%;"></span>{% endif %}
+          {% if counts.Medium > 0 %}<span class="seg-medium" style="width:{{ (counts.Medium / unit_assessed * 100)|round(1) }}%;"></span>{% endif %}
+          {% if counts.Low > 0 %}<span class="seg-low" style="width:{{ (counts.Low / unit_assessed * 100)|round(1) }}%;"></span>{% endif %}
+        {% else %}
+          <span class="seg-empty" style="width:100%;"></span>
+        {% endif %}
+      </div>
+
+      <div class="unit-tile-foot">
+        <span>Open unit roster</span>
+        <span>&rarr;</span>
       </div>
     </div>
     {% endfor %}

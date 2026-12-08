@@ -524,10 +524,10 @@ def create_tanglish_guide_pdf(output_path="APPS_Features_Guide_Tanglish.pdf"):
 
     story.append(Paragraph("5.1 Real-Time Executive Command Analytics Dashboard", h2_style))
     story.append(Paragraph(
-        "<b>Enna Feature:</b> Headquarters Admin-kku armed forces units-oda overall mental readiness-ai bird's-eye view-la kaattum analytics overview.<br/>"
-        "<b>Epadi Work Aagudhu:</b> Total Registered Personnel count, High Risk Soldiers count (Red Card), Medium Risk count (Yellow Card), and Stable Low Risk count (Green Card) live metric cards-ah display aagum. "
-        "Unit-wise summary table-la ovvoru regiment/battalion-la evvalavu per risk-la irukkanga endra data varum.<br/>"
-        "<b>Benefit:</b> Top brass commanders endha unit-la operational stress adhigama irukku-nu therindhu squad rotation alladhu leave sanction seiyalaam.",
+        "<b>Enna Feature:</b> Headquarters Admin-kku units-oda overall mental readiness-ai bird's-eye view-la kaattum Light &amp; Dark mode compatible responsive analytics overview.<br/>"
+        "<b>Epadi Work Aagudhu:</b> Command Hero banner, 4-Card Executive KPI Strip (`Total Personnel`, `High Risk`, `Medium Risk`, `Low Risk`), proportional Readiness Spectrum bar, Unit-Wise Breakdown cards (with mini High/Med/Low metric pills &amp; progress bars), "
+        "matrum quick navigation cards (`Unit Breakdown`, `AI 7-Day Forecaster`, `Command PDF Report`) Laptop &amp; Mobile-la seamlessly align aagum.<br/>"
+        "<b>Benefit:</b> Top brass commanders light/dark mode matrum mobile/laptop-la endha unit-la stress adhigama irukku-nu instant-ah paarkkalaam.",
         body_style
     ))
 

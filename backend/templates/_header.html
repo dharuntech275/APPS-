@@ -897,7 +897,7 @@
       </a>
       {% endif %}
     {% elif role == 'admin' %}
-    <a href="/admin/burnout_forecast" class="ai-nav-pill-btn" style="text-decoration:none;" title="Open AI 7-Day Team Burnout Forecaster">
+    <a href="/admin/burnout_forecast" class="ai-nav-pill-btn admin-ai-pill-desktop" style="text-decoration:none;" title="Open AI 7-Day Team Burnout Forecaster">
       <span class="ai-pill-icon" style="display:inline-flex; align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
       <span class="ai-pill-text">AI Forecaster</span>
       <span class="ai-pill-dot" style="background:#3b82f6;"></span>
@@ -1292,23 +1292,68 @@
     </div>
 
   {% elif role == 'admin' %}
-    <a href="/admin_dashboard" class="nav-item {% if p == '/admin_dashboard' %}active{% endif %}">
+    <a href="/admin_dashboard" class="nav-item nav-item-home {% if p == '/admin_dashboard' %}active{% endif %}" onclick="closeNavDrawer();">
       <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-      <span>Overview</span>
+      <span style="flex:1;">Organization Overview</span>
+      {% if p == '/admin_dashboard' %}<span class="nav-active-pill">Active</span>{% endif %}
     </a>
-    <a href="/admin/units" class="nav-item {% if p.startswith('/admin/unit') %}active{% endif %}">
-      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Unit Breakdown</span>
-    </a>
-    <a href="/admin/burnout_forecast" class="nav-item {% if p == '/admin/burnout_forecast' %}active{% endif %}">
-      <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      <span>AI Burnout Forecaster</span>
-    </a>
+
+    <div class="nav-section">Command Analytics</div>
+    <div class="drawer-feature-cards">
+      <a href="/admin/units" class="drawer-feat-card feat-officer-roster {% if p.startswith('/admin/unit') %}active{% endif %}" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-roster">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-officer">Units</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">Unit-Wise Breakdown</div>
+          <div class="feat-desc">Inspect stress counts &amp; readiness metrics per operational unit</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Open Unit Breakdown</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+
+      <a href="/admin/burnout_forecast" class="drawer-feat-card feat-ai {% if p == '/admin/burnout_forecast' %}active{% endif %}" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-ai">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-live"><span class="radar-pulse-dot" style="width:6px; height:6px;"></span> 7-Day AI</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">AI Burnout Forecaster</div>
+          <div class="feat-desc">Predictive 7-day workload strain &amp; rotation advisory</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Open Forecaster</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+    </div>
+
     <div class="nav-section">Reports</div>
-    <a href="/admin/export_report" class="nav-item sub">
-      <svg class="nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      <span>Download PDF</span>
-    </a>
+    <div class="drawer-feature-cards">
+      <a href="/admin/export_report" class="drawer-feat-card feat-officer-pdf" onclick="closeNavDrawer();">
+        <div class="feat-card-top">
+          <span class="feat-icon-badge feat-badge-pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <span class="feat-status-pill feat-pill-officer">PDF Dossier</span>
+        </div>
+        <div class="feat-card-body">
+          <div class="feat-title">Organization PDF Report</div>
+          <div class="feat-desc">Download formal command stress &amp; unit readiness report</div>
+        </div>
+        <div class="feat-action-link">
+          <span>Download PDF</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+    </div>
   {% endif %}
   </div>
 

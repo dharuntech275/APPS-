@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>APPS - Admin Dashboard</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30.0">
+<title>APPS - Admin Command Overview</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=31.0">
 <script>
   (function(){
     var t = localStorage.getItem('apps_theme');
@@ -13,113 +13,181 @@
     }
   })();
 </script>
-<style>
-  .clickable-row { cursor: pointer; }
-  .clickable-row:hover { background-color: rgba(0,0,0,0.04); }
-  .code-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #fff;
-    border: 1px solid var(--line);
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-  .chip-active {
-    border-color: var(--signal-low);
-    color: var(--steel-deep);
-  }
-  .chip-used {
-    background: #f3f3f0;
-    color: #8c9ba5;
-    text-decoration: line-through;
-  }
-  .tag-status {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 4px;
-    letter-spacing: 0.05em;
-  }
-  .tag-available { background: rgba(76,122,94,0.15); color: var(--signal-low); text-decoration: none !important; }
-  .tag-used { background: rgba(0,0,0,0.08); color: #7a8b98; }
-</style>
 </head>
 <body class="admin-page">
 <div class="wrap">
 
   {% include "_header.html" %}
-  <h2 class="page-title" style="margin-bottom:22px;">Organization Overview</h2>
 
-  <div class="stats-grid">
-    <div class="stat-card total">
-      <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-        <span class="stat-icon">
-          <svg viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-1a4 4 0 00-3-3.87M9 20H4v-1a4 4 0 013-3.87m5-9.13a3 3 0 110 6 3 3 0 010-6zm6 3a3 3 0 11-1-2.24M6 9a3 3 0 101 2.24m6 1.76a4 4 0 014 4v1H8v-1a4 4 0 014-4z"/></svg>
+  <!-- Modern Admin Command Hero Banner -->
+  <div class="welcome-banner modern-hero-banner admin-hero-banner">
+    <div class="welcome-banner-content">
+      <div class="hero-date-row">
+        <span class="hero-date-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Senior Command Overview &bull; <span id="adminHeroDate">Live Readiness</span>
         </span>
-        <span class="radar-pulse-dot" title="Active Force Monitoring"></span>
       </div>
-      <span class="stat-label">Total Personnel</span>
-      <p class="stat-value">{{ total_personnel }}</p>
-    </div>
-    <div class="stat-card high">
-      <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-        <span class="stat-icon">
-          <svg viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-8.18 14.18A1.5 1.5 0 003.43 20.5h17.14a1.5 1.5 0 001.32-2.46L13.71 3.86a1.5 1.5 0 00-2.42 0z"/></svg>
+      <h2 class="hero-title"><span id="adminGreetingText">Welcome</span>, <span class="hero-username">{{ admin_name }}</span></h2>
+      <p class="hero-subtitle">Organization-wide psychological stress telemetry, unit readiness distribution, and predictive workload insights.</p>
+
+      <div class="officer-hero-chips">
+        <span class="officer-hero-chip">
+          <span class="radar-pulse-dot" style="width:7px; height:7px;"></span>
+          <strong>{{ total_personnel }}</strong> Total Personnel
         </span>
-        {% if total_high > 0 %}<span class="radar-pulse-dot pulse-high" title="Active High Risk Alert"></span>{% endif %}
+        <span class="officer-hero-chip">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <strong>{{ unit_summary|length }}</strong> Active Units
+        </span>
+        <span class="officer-hero-chip">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <strong>{{ total_high }}</strong> High Risk
+        </span>
       </div>
-      <span class="stat-label">High Risk</span>
-      <p class="stat-value" style="color:var(--signal-high);">{{ total_high }}</p>
-    </div>
-    <div class="stat-card medium">
-      <span class="stat-icon">
-        <svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9" stroke-linecap="round"/><path stroke-linecap="round" d="M12 8v5"/><circle cx="12" cy="16" r="0.6" fill="currentColor" stroke="none"/></svg>
-      </span>
-      <span class="stat-label">Medium Risk</span>
-      <p class="stat-value" style="color:var(--signal-med);">{{ total_medium }}</p>
-    </div>
-    <div class="stat-card low">
-      <span class="stat-icon">
-        <svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
-      </span>
-      <span class="stat-label">Low Risk</span>
-      <p class="stat-value" style="color:var(--signal-low);">{{ total_low }}</p>
     </div>
   </div>
 
-
-    <!-- Quick Navigation Action Cards -->
-  <div class="admin-nav-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:28px;">
-    <a href="/admin/units" class="card" style="text-decoration:none; display:flex; align-items:center; gap:16px; padding:22px; transition:transform 0.2s, box-shadow 0.2s;">
-      <div style="width:44px; height:44px; border-radius:12px; background:rgba(37,99,235,0.1); color:var(--primary); display:flex; align-items:center; justify-content:center;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="22"/><line x1="15" y1="22" x2="15" y2="22"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/><line x1="9" y1="18" x2="9.01" y2="18"/><line x1="15" y1="18" x2="15.01" y2="18"/></svg>
+  <!-- 4-Card Executive Organization Risk KPI Grid -->
+  {% set assessed_total = total_high + total_medium + total_low %}
+  <div class="admin-kpi-grid">
+    <div class="card admin-kpi-card kpi-total">
+      <div class="kpi-card-top">
+        <span class="kpi-label">Total Personnel</span>
+        <span class="kpi-icon-badge kpi-icon-blue">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-1a4 4 0 00-3-3.87M9 20H4v-1a4 4 0 013-3.87m5-9.13a3 3 0 110 6 3 3 0 010-6zm6 3a3 3 0 11-1-2.24M6 9a3 3 0 101 2.24m6 1.76a4 4 0 014 4v1H8v-1a4 4 0 014-4z"/></svg>
+        </span>
       </div>
+      <div class="kpi-value">{{ total_personnel }}</div>
+      <div class="kpi-foot">{{ unit_summary|length }} operational unit{% if unit_summary|length != 1 %}s{% endif %}</div>
+    </div>
+
+    <div class="card admin-kpi-card kpi-high {% if total_high > 0 %}kpi-alert-active{% endif %}">
+      <div class="kpi-card-top">
+        <span class="kpi-label">High Risk</span>
+        <span class="kpi-icon-badge kpi-icon-red">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value {% if total_high > 0 %}text-red{% endif %}">{{ total_high }}</div>
+      <div class="kpi-foot">{{ ((total_high / total_personnel * 100)|round|int) if total_personnel else 0 }}% of personnel</div>
+    </div>
+
+    <div class="card admin-kpi-card kpi-medium">
+      <div class="kpi-card-top">
+        <span class="kpi-label">Medium Risk</span>
+        <span class="kpi-icon-badge kpi-icon-amber">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16" r="0.6" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value text-amber">{{ total_medium }}</div>
+      <div class="kpi-foot">{{ ((total_medium / total_personnel * 100)|round|int) if total_personnel else 0 }}% of personnel</div>
+    </div>
+
+    <div class="card admin-kpi-card kpi-low">
+      <div class="kpi-card-top">
+        <span class="kpi-label">Low Risk</span>
+        <span class="kpi-icon-badge kpi-icon-green">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        </span>
+      </div>
+      <div class="kpi-value text-green">{{ total_low }}</div>
+      <div class="kpi-foot">{{ ((total_low / total_personnel * 100)|round|int) if total_personnel else 0 }}% of personnel</div>
+    </div>
+  </div>
+
+  <!-- Organization Risk Share Bar (Visualizing Existing Counts) -->
+  <div class="card admin-dist-card">
+    <div class="officer-panel-head" style="margin-bottom:14px;">
       <div>
-        <h4 style="margin:0; font-size:15px; font-weight:700; color:var(--ink);">Unit-Wise Breakdown</h4>
-        <p style="margin:4px 0 0; font-size:12.5px; color:var(--steel);">Inspect personnel stress &amp; check-in distribution per unit &rarr;</p>
+        <h3 class="officer-panel-title">Organization Readiness Spectrum</h3>
+        <p class="officer-panel-sub">Proportional stress balance across {{ assessed_total }} assessed member{% if assessed_total != 1 %}s{% endif %}</p>
+      </div>
+      <a href="/admin/units" class="officer-text-link">View All Units &rarr;</a>
+    </div>
+
+    {% if assessed_total > 0 %}
+    <div class="admin-spectrum-bar" aria-label="Organization Risk Distribution">
+      {% if total_high > 0 %}
+      <span class="spectrum-seg seg-high" style="width:{{ (total_high / assessed_total * 100)|round(1) }}%;" title="High Risk: {{ total_high }}"></span>
+      {% endif %}
+      {% if total_medium > 0 %}
+      <span class="spectrum-seg seg-medium" style="width:{{ (total_medium / assessed_total * 100)|round(1) }}%;" title="Medium Risk: {{ total_medium }}"></span>
+      {% endif %}
+      {% if total_low > 0 %}
+      <span class="spectrum-seg seg-low" style="width:{{ (total_low / assessed_total * 100)|round(1) }}%;" title="Low Risk: {{ total_low }}"></span>
+      {% endif %}
+    </div>
+    <div class="admin-spectrum-legend">
+      <span class="legend-chip"><i class="dot-high"></i> High Risk: <strong>{{ total_high }}</strong></span>
+      <span class="legend-chip"><i class="dot-medium"></i> Medium Risk: <strong>{{ total_medium }}</strong></span>
+      <span class="legend-chip"><i class="dot-low"></i> Low Risk: <strong>{{ total_low }}</strong></span>
+    </div>
+    {% else %}
+    <p class="empty-note" style="margin:0;">No check-in assessments logged yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- Quick Navigation Action Cards -->
+  <div class="admin-nav-grid">
+    <a href="/admin/units" class="card admin-action-card">
+      <div class="admin-action-icon icon-blue">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/><line x1="9" y1="18" x2="9.01" y2="18"/><line x1="15" y1="18" x2="15.01" y2="18"/></svg>
+      </div>
+      <div class="admin-action-body">
+        <div class="admin-action-title-row">
+          <h4>Unit-Wise Breakdown</h4>
+          <span class="admin-action-pill pill-blue">{{ unit_summary|length }} Units</span>
+        </div>
+        <p>Inspect personnel stress &amp; check-in distribution per unit &rarr;</p>
       </div>
     </a>
 
-    <a href="/admin/burnout_forecast" class="card" style="text-decoration:none; display:flex; align-items:center; gap:16px; padding:22px; transition:transform 0.2s, box-shadow 0.2s;">
-      <div style="width:44px; height:44px; border-radius:12px; background:rgba(16,185,129,0.1); color:#10b981; display:flex; align-items:center; justify-content:center;">
+    <a href="/admin/burnout_forecast" class="card admin-action-card">
+      <div class="admin-action-icon icon-green">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       </div>
-      <div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <h4 style="margin:0; font-size:15px; font-weight:700; color:var(--ink);">AI 7-Day Burnout Forecaster</h4>
-          <span class="badge-role badge-admin" style="font-size:9.5px; padding:2px 6px;">AI</span>
+      <div class="admin-action-body">
+        <div class="admin-action-title-row">
+          <h4>AI 7-Day Burnout Forecaster</h4>
+          <span class="admin-action-pill pill-violet">AI</span>
         </div>
-        <p style="margin:4px 0 0; font-size:12.5px; color:var(--steel);">Predictive fatigue trajectories &amp; workload rebalancing &rarr;</p>
+        <p>Predictive fatigue trajectories &amp; workload rebalancing &rarr;</p>
+      </div>
+    </a>
+
+    <a href="/admin/export_report" class="card admin-action-card">
+      <div class="admin-action-icon icon-slate">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="admin-action-body">
+        <div class="admin-action-title-row">
+          <h4>Command PDF Report</h4>
+          <span class="admin-action-pill pill-slate">Export</span>
+        </div>
+        <p>Download formal organization welfare &amp; stress dossier &rarr;</p>
       </div>
     </a>
   </div>
 
 </div>
+
+<script>
+  (function() {
+    try {
+      var now = new Date();
+      var h = now.getHours();
+      var g = (h >= 5 && h < 12) ? "Good morning" : (h >= 12 && h < 17) ? "Good afternoon" : "Good evening";
+      var el = document.getElementById("adminGreetingText");
+      if (el) el.textContent = g;
+      var dEl = document.getElementById("adminHeroDate");
+      if (dEl) {
+        var dd = String(now.getDate()).padStart(2, '0');
+        var mm = String(now.getMonth() + 1).padStart(2, '0');
+        dEl.textContent = dd + '-' + mm + '-' + now.getFullYear();
+      }
+    } catch(e) {}
+  })();
+</script>
 </body>
 </html>

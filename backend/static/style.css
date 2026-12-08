@@ -13209,3 +13209,416 @@ html.dark .log-cat-count {
     box-sizing: border-box !important;
   }
 }
+
+
+/* ==========================================================================
+   ADMIN EXECUTIVE DASHBOARD & SUBPAGES UI/UX POLISH (LIGHT/DARK, LAPTOP/MOBILE)
+   ========================================================================== */
+
+/* Header safety on small phones for Admin */
+@media (max-width: 520px) {
+  .admin-ai-pill-desktop {
+    display: none !important;
+  }
+}
+html.dark body.admin-page header.top .role-pill {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+}
+
+/* 1. Admin 4-Card KPI Strip */
+.admin-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin-bottom: 22px !important;
+}
+.admin-kpi-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: 20px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--line) !important;
+  border-top: 3.5px solid transparent !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+.admin-kpi-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08) !important;
+}
+html.dark .admin-kpi-card:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45) !important;
+}
+.admin-kpi-card.kpi-total { border-top-color: #2563eb !important; }
+.admin-kpi-card.kpi-high { border-top-color: #ef4444 !important; }
+.admin-kpi-card.kpi-medium { border-top-color: #f59e0b !important; }
+.admin-kpi-card.kpi-low { border-top-color: #10b981 !important; }
+.admin-kpi-card.kpi-alert-active {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, var(--card, #ffffff) 65%) !important;
+}
+html.dark .admin-kpi-card.kpi-alert-active {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, #131d31 65%) !important;
+}
+.kpi-icon-green { background: rgba(16, 185, 129, 0.14) !important; color: #059669 !important; }
+html.dark .kpi-icon-green { color: #34d399 !important; }
+.kpi-value.text-amber { color: #d97706 !important; }
+.kpi-value.text-green { color: #059669 !important; }
+html.dark .kpi-value.text-amber { color: #fbbf24 !important; }
+html.dark .kpi-value.text-green { color: #34d399 !important; }
+
+/* 2. Organization Readiness Spectrum Card */
+.admin-dist-card {
+  padding: 22px 24px !important;
+  margin-bottom: 22px !important;
+  border-radius: 18px !important;
+}
+.admin-spectrum-bar {
+  display: flex !important;
+  height: 12px !important;
+  width: 100% !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  background: rgba(148, 163, 184, 0.18) !important;
+  gap: 2px !important;
+  margin-bottom: 14px !important;
+}
+html.dark .admin-spectrum-bar {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+.spectrum-seg {
+  display: block !important;
+  height: 100% !important;
+  transition: width 0.5s ease !important;
+}
+.seg-high { background: linear-gradient(90deg, #ef4444, #dc2626) !important; }
+.seg-medium { background: linear-gradient(90deg, #f59e0b, #d97706) !important; }
+.seg-low { background: linear-gradient(90deg, #10b981, #059669) !important; }
+.seg-empty { background: rgba(148, 163, 184, 0.25) !important; }
+
+.admin-spectrum-legend {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px 22px !important;
+}
+.legend-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 12.5px !important;
+  color: var(--steel-deep) !important;
+}
+html.dark .legend-chip {
+  color: #cbd5e1 !important;
+}
+.legend-chip strong {
+  color: var(--ink) !important;
+  font-weight: 800 !important;
+}
+.legend-chip i {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+}
+.legend-chip i.dot-high { background: #ef4444 !important; }
+.legend-chip i.dot-medium { background: #f59e0b !important; }
+.legend-chip i.dot-low { background: #10b981 !important; }
+
+/* 3. Admin Quick Navigation Cards Grid */
+.admin-nav-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin-top: 0 !important;
+}
+.admin-action-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 20px 22px !important;
+  margin: 0 !important;
+  border-radius: 18px !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+.admin-action-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08) !important;
+}
+html.dark .admin-action-card:hover {
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45) !important;
+}
+.admin-action-icon {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+.admin-action-icon.icon-blue { background: rgba(37, 99, 235, 0.12) !important; color: #2563eb !important; }
+.admin-action-icon.icon-green { background: rgba(16, 185, 129, 0.14) !important; color: #059669 !important; }
+.admin-action-icon.icon-slate { background: rgba(100, 116, 139, 0.14) !important; color: #475569 !important; }
+html.dark .admin-action-icon.icon-blue { color: #60a5fa !important; }
+html.dark .admin-action-icon.icon-green { color: #34d399 !important; }
+html.dark .admin-action-icon.icon-slate { color: #cbd5e1 !important; }
+
+.admin-action-body {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.admin-action-title-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+.admin-action-title-row h4 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: var(--ink) !important;
+}
+.admin-action-body p {
+  margin: 5px 0 0 !important;
+  font-size: 12.5px !important;
+  color: var(--steel) !important;
+  line-height: 1.45 !important;
+}
+.admin-action-pill {
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  padding: 2px 8px !important;
+  border-radius: 9999px !important;
+}
+.pill-blue { background: rgba(37, 99, 235, 0.12) !important; color: #2563eb !important; }
+.pill-violet { background: rgba(124, 58, 237, 0.14) !important; color: #7c3aed !important; }
+.pill-slate { background: rgba(100, 116, 139, 0.14) !important; color: #475569 !important; }
+html.dark .pill-blue { color: #93c5fd !important; background: rgba(37, 99, 235, 0.25) !important; }
+html.dark .pill-violet { color: #c4b5fd !important; background: rgba(124, 58, 237, 0.25) !important; }
+html.dark .pill-slate { color: #cbd5e1 !important; background: rgba(255, 255, 255, 0.12) !important; }
+
+/* 4. Admin Units & Unit Detail Polish (Light/Dark + Laptop/Mobile) */
+.admin-sub-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-bottom: 20px !important;
+}
+.admin-sub-desc {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  color: var(--steel) !important;
+}
+.admin-count-badge {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+}
+html.dark .admin-count-badge {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.admin-units-card {
+  padding: 22px !important;
+  border-radius: 18px !important;
+}
+.admin-units-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+  gap: 16px !important;
+}
+.unit-tile-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+}
+.unit-tile-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+}
+.unit-mini-box {
+  padding: 8px 6px !important;
+  border-radius: 10px !important;
+  text-align: center !important;
+  border: 1px solid transparent !important;
+}
+.unit-mini-box.box-high { background: rgba(239, 68, 68, 0.08) !important; border-color: rgba(239, 68, 68, 0.2) !important; }
+.unit-mini-box.box-med { background: rgba(245, 158, 11, 0.1) !important; border-color: rgba(245, 158, 11, 0.22) !important; }
+.unit-mini-box.box-low { background: rgba(16, 185, 129, 0.1) !important; border-color: rgba(16, 185, 129, 0.22) !important; }
+html.dark .unit-mini-box.box-high { background: rgba(239, 68, 68, 0.15) !important; }
+html.dark .unit-mini-box.box-med { background: rgba(245, 158, 11, 0.15) !important; }
+html.dark .unit-mini-box.box-low { background: rgba(16, 185, 129, 0.15) !important; }
+
+.unit-mini-num {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+.box-high .unit-mini-num { color: #dc2626 !important; }
+.box-med .unit-mini-num { color: #d97706 !important; }
+.box-low .unit-mini-num { color: #059669 !important; }
+html.dark .box-high .unit-mini-num { color: #fca5a5 !important; }
+html.dark .box-med .unit-mini-num { color: #fcd34d !important; }
+html.dark .box-low .unit-mini-num { color: #6ee7b7 !important; }
+
+.unit-mini-lbl {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  color: var(--steel) !important;
+  margin-top: 2px !important;
+}
+.unit-tile-bar {
+  display: flex !important;
+  height: 6px !important;
+  width: 100% !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  gap: 1.5px !important;
+  margin-bottom: 10px !important;
+}
+.unit-tile-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: var(--primary, #2563eb) !important;
+}
+html.dark .unit-tile-foot {
+  color: #60a5fa !important;
+}
+
+/* Unit Detail Light/Dark Personnel Row Fixes */
+html.dark .p-card-name { color: #f8fafc !important; }
+html.dark .p-card-date { color: #94a3b8 !important; }
+html.dark .p-stat-val { color: #f8fafc !important; }
+html.dark .p-stat-lbl { color: #94a3b8 !important; }
+html.dark .p-stat-col {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Burnout Forecaster Light & Dark Containers */
+.forecast-bars-container {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(46px, 1fr)) !important;
+  gap: 12px !important;
+  margin-bottom: 22px !important;
+  align-items: end !important;
+  min-height: 180px !important;
+  padding: 24px 14px 14px !important;
+  background: rgba(15, 23, 42, 0.03) !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--line) !important;
+}
+html.dark .forecast-bars-container {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.forecast-reco-box {
+  background: rgba(37, 99, 235, 0.06) !important;
+  border: 1px solid rgba(37, 99, 235, 0.2) !important;
+  border-left: 4px solid var(--primary) !important;
+  padding: 16px 20px !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+html.dark .forecast-reco-box {
+  background: rgba(37, 99, 235, 0.14) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+.guide-tier-title {
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+}
+.tier-green { color: #059669 !important; }
+.tier-amber { color: #d97706 !important; }
+.tier-red { color: #dc2626 !important; }
+html.dark .tier-green { color: #34d399 !important; }
+html.dark .tier-amber { color: #fbbf24 !important; }
+html.dark .tier-red { color: #f87171 !important; }
+html.dark .guide-tier-card {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Admin Responsive Breakpoints (Tablet & Mobile) */
+@media (max-width: 960px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .admin-nav-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-kpi-card {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+  .admin-dist-card {
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+  }
+  .admin-action-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+  .admin-units-card {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+  .admin-units-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .unit-risk-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .unit-risk-grid .card {
+    padding: 12px 8px !important;
+    text-align: center !important;
+  }
+  .unit-risk-grid h3 {
+    font-size: 11px !important;
+  }
+  .unit-risk-grid .stat-value {
+    font-size: 22px !important;
+  }
+  .forecast-reco-box {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 14px !important;
+    gap: 10px !important;
+  }
+}

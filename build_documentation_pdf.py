@@ -465,12 +465,12 @@ def create_docs_pdf(output_path="APPS_System_Documentation.pdf"):
         [
             Paragraph("<code>admin_dashboard.html</code>", code_style),
             Paragraph("<code>/admin_dashboard</code>", code_style),
-            Paragraph("Senior Command Center. Organization metrics, unit wellness breakdowns, high/medium/low triage analytics, and force exports.", table_cell)
+            Paragraph("Senior Command Center featuring Hero readiness banner, 4-card executive KPI grid, Organization Readiness Spectrum bar, quick command navigation cards, and responsive light/dark mode layout.", table_cell)
         ],
         [
             Paragraph("<code>admin_units.html</code>", code_style),
             Paragraph("<code>/admin/units</code>", code_style),
-            Paragraph("Comparative unit welfare index table comparing risk percentages across regiments, battalions, and commands.", table_cell)
+            Paragraph("Unit-wise breakdown grid displaying per-unit High/Medium/Low metric pills, proportional risk distribution bars, and unit roster drilldown across laptop and mobile.", table_cell)
         ],
     ]
     t_tmpl = Table(tmpl_data, colWidths=[120, 110, printable_width - 230])

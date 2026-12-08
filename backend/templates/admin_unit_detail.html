@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APPS - {{ unit_name }} Detail</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=31.0">
 <script>
   (function(){
     var t = localStorage.getItem('apps_theme');
@@ -19,15 +19,21 @@
 
     {% include "_header.html" %}
     
-    <a href="{{ url_for('admin_dashboard') }}" class="btn-back">
-    &larr; Back to Organization Overview
-  </a>
+  <div class="officer-subpage-topbar">
+    <a href="{{ url_for('admin_dashboard') }}" class="btn-back" style="margin-bottom:0;">
+      &larr; Back to Organization Overview
+    </a>
+    <a href="/admin/units" class="btn-outline officer-sub-export-btn">
+      <span>All Units &rarr;</span>
+    </a>
+  </div>
 
-  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:26px; flex-wrap:wrap; gap:12px;">
-    <h2 class="page-title" style="margin:0;">Unit {{ unit_name }}</h2>
-    <span style="font-family:'Helvetica Neue', Arial, sans-serif; font-size:12px; background:var(--card); border:1px solid var(--line); padding:6px 14px; border-radius:20px; color:var(--steel-deep); font-weight:600;">
-      {{ personnel|length }} personnel
-    </span>
+  <div class="admin-sub-head">
+    <div>
+      <h2 class="page-title" style="margin:0;">Unit {{ unit_name }}</h2>
+      <p class="admin-sub-desc">Latest stress assessment and daily telemetry for members in this unit.</p>
+    </div>
+    <span class="admin-count-badge">{{ personnel|length }} personnel</span>
   </div>
 
   {% set high_c = personnel|selectattr('stress_level','equalto','High')|list|length %}
@@ -63,7 +69,9 @@
             <div class="p-card-name">{{ p.name }}</div>
             <div class="p-card-date">Last check-in: <strong>{{ (p.date|format_date) if p.date else 'Pending check-in' }}</strong></div>
           </div>
-          <span class="risk-tag badge-{{ (p.stress_level or 'pending')|lower }}">{{ p.stress_level or 'Pending' }}</span>
+          <span class="risk-tag badge-{{ (p.stress_level or 'pending')|lower }}">
+            {% if p.stress_level in ['High', 'Medium', 'Low'] %}{{ p.stress_level }} Risk{% else %}Pending{% endif %}
+          </span>
         </div>
 
         <div class="personnel-stats-row">

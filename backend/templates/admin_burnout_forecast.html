@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APPS - AI 7-Day Team Burnout & Workload Forecaster</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=30.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=31.0">
 <script>
   (function(){
     var t = localStorage.getItem('apps_theme');
@@ -80,21 +80,21 @@
       <div class="guide-tier-card">
         <span class="guide-tier-dot" style="background:#10b981; box-shadow:0 0 8px rgba(16,185,129,0.5);"></span>
         <div>
-          <div style="font-size:12.5px; font-weight:800; color:#059669;">0% – 44%: Optimal Readiness</div>
+          <div class="guide-tier-title tier-green">0% – 44%: Optimal Readiness</div>
           <div style="font-size:11px; color:var(--steel); margin-top:2px;">Healthy balance of rest &amp; duty hours</div>
         </div>
       </div>
       <div class="guide-tier-card">
         <span class="guide-tier-dot" style="background:#f59e0b; box-shadow:0 0 8px rgba(245,158,11,0.5);"></span>
         <div>
-          <div style="font-size:12.5px; font-weight:800; color:#d97706;">45% – 69%: Moderate Strain</div>
+          <div class="guide-tier-title tier-amber">45% – 69%: Moderate Strain</div>
           <div style="font-size:11px; color:var(--steel); margin-top:2px;">Cumulative fatigue; recovery intervals advised</div>
         </div>
       </div>
       <div class="guide-tier-card">
         <span class="guide-tier-dot" style="background:#ef4444; box-shadow:0 0 8px rgba(239,68,68,0.5);"></span>
         <div>
-          <div style="font-size:12.5px; font-weight:800; color:#dc2626;">70% – 100%: High Burnout Risk</div>
+          <div class="guide-tier-title tier-red">70% – 100%: High Burnout Risk</div>
           <div style="font-size:11px; color:var(--steel); margin-top:2px;">Critical exhaustion; mandatory shift rotation</div>
         </div>
       </div>
@@ -112,13 +112,13 @@
 
     <!-- 7-Day Visual Bar Forecast -->
     <div class="forecast-bars-scroll">
-      <div id="forecastBarsContainer" style="display:grid; grid-template-columns:repeat(7, minmax(46px, 1fr)); gap:12px; margin-bottom:22px; align-items:end; min-height:180px; padding:24px 12px 14px; background:rgba(0,0,0,0.018); border-radius:14px; border:1px solid var(--line);">
+      <div id="forecastBarsContainer" class="forecast-bars-container">
         <!-- Rendered dynamically via JS -->
       </div>
     </div>
 
     <!-- AI Command Recommendation Banner -->
-    <div id="forecastRecommendationBox" style="background:rgba(37,99,235,0.06); border:1px solid rgba(37,99,235,0.2); border-left:4px solid var(--primary); padding:16px 20px; border-radius:12px; display:flex; align-items:center; gap:14px;">
+    <div id="forecastRecommendationBox" class="forecast-reco-box">
       <span style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:10px; background:rgba(245,158,11,0.12); color:#d97706; flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></span>
       <p id="forecastRecommendationText" style="margin:0; font-size:13.5px; color:var(--ink); line-height:1.55;">
         Generating proactive workload rebalancing advisory...
